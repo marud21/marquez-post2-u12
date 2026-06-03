@@ -1,6 +1,5 @@
 package com.empresa.pedidos.dominio;
 
-import com.empresa.pedidos.infraestructura.persistencia.RepositorioPedidosJpa; // VIOLACION INTENCIONAL
 import jakarta.persistence.*;
 
 @Entity
