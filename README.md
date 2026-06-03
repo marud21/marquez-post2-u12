@@ -1,4 +1,4 @@
-# Sistema de Gestión de Pedidos — U12 Post-Contenido 1
+# Sistema de Gestión de Pedidos — U12 Post-Contenido 1 y 2
 
 **Asignatura:** Patrones de Diseño de Software  
 **Estudiante:** Diego Marquez  
@@ -152,13 +152,55 @@ Optional<Pedido> buscarPorId(Long id)    // repositorio
 mvn clean test
 ```
 
-### Reglas ArchUnit verificadas
+### Reglas ArchUnit verificadas (ArquitecturaTest)
 
 1. `dominio` no depende de `infraestructura`
 2. `dominio` no depende de `adaptadores`
 3. `aplicacion` no depende de `infraestructura`
 4. `adaptadores.rest` no depende de `infraestructura`
 5. `infraestructura` no depende de `adaptadores.rest`
+
+---
+
+## Validación Arquitectónica (Post-Contenido 2)
+
+Las restricciones de diseño se codifican como pruebas ArchUnit ejecutables en CI.
+La clase `ReglasArquitectura` define **5 reglas** que se validan automáticamente
+en cada push mediante GitHub Actions (`.github/workflows/arquitectura.yml`).
+
+### Las 5 reglas de ReglasArquitectura
+
+| # | Nombre | Descripción |
+|---|---|---|
+| 1 | `dominioAislado` | El dominio no depende de `infraestructura`, `adaptadores`, `javax.persistence` ni `spring.mail` |
+| 2 | `controladorSoloFacade` | Los controladores REST solo acceden a `adaptadores.facade`, `dominio` y clases de Spring Web/Http |
+| 3 | `puertosComoInterfaces` | Todo elemento en `dominio.puertos` debe ser una interfaz (nunca clase concreta) |
+| 4 | `procesadoresImplementanPuerto` | Todo elemento en `adaptadores.procesadores` implementa `ProcesadorPedido` |
+| 5 | `infraNoAccedeRest` | La infraestructura no accede a los controladores REST |
+
+### Ejecutar solo las reglas de arquitectura
+
+```bash
+mvn test -Dtest=ReglasArquitectura
+# Salida esperada: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+```
+
+### Pipeline de GitHub Actions
+
+El workflow `arquitectura.yml` ejecuta en cada push a `main` o `develop`:
+1. Compila el proyecto con Java 17 (Temurin)
+2. Ejecuta `mvn test -Dtest=ReglasArquitectura` → falla si hay violación arquitectónica
+3. Ejecuta `mvn verify` → suite completa de 19 pruebas + cobertura JaCoCo
+
+### Decisiones de diseño (ADRs)
+
+La carpeta [`docs/adr/`](docs/adr/) documenta las tres decisiones arquitectónicas clave:
+
+| ADR | Título | Estado |
+|---|---|---|
+| [ADR-001](docs/adr/ADR-001.md) | Arquitectura Hexagonal para aislar el dominio | Aceptado |
+| [ADR-002](docs/adr/ADR-002.md) | Factory + Strategy para selección de procesador | Aceptado |
+| [ADR-003](docs/adr/ADR-003.md) | Spring Events (Observer) para notificaciones desacopladas | Aceptado |
 
 ---
 
