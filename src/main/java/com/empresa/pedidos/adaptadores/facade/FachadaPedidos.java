@@ -1,6 +1,6 @@
 package com.empresa.pedidos.adaptadores.facade;
 
-import com.empresa.pedidos.adaptadores.procesadores.ProcesadorPedidoFactory;
+import com.empresa.pedidos.adaptadores.factory.ProcesadorPedidoFactory;
 import com.empresa.pedidos.dominio.Pedido;
 import com.empresa.pedidos.dominio.PedidoId;
 import com.empresa.pedidos.dominio.eventos.PedidoProcesadoEvent;

@@ -1,5 +1,6 @@
 package com.empresa.pedidos.adaptadores.procesadores;
 
+import com.empresa.pedidos.adaptadores.factory.ProcesadorPedidoFactory;
 import com.empresa.pedidos.dominio.TipoPedido;
 import com.empresa.pedidos.dominio.puertos.ProcesadorPedido;
 import org.junit.jupiter.api.BeforeEach;

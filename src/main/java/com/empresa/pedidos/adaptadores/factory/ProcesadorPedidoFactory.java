@@ -1,4 +1,4 @@
-package com.empresa.pedidos.adaptadores.procesadores;
+package com.empresa.pedidos.adaptadores.factory;
 
 import com.empresa.pedidos.dominio.TipoPedido;
 import com.empresa.pedidos.dominio.puertos.ProcesadorPedido;
